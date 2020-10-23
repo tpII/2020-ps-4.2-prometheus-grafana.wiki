@@ -12,7 +12,8 @@ Comenzamos a investigar sobre las herramientas que vamos a tener que utilizar, q
 <p align="center">
 <img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/prometheuslogo.png" width="500" margin-left="auto">
 </p>
-Primero buscamos que es prometheus y para que sirve, leyendo la página oficial:
+Primero buscamos que es prometheus y para que sirve, leyendo la página oficial:  
+
 https://prometheus.io/docs/introduction/overview/
 
 Entendiendo las ideas básicas del software, buscamos un video explicativo para entender mejor como funciona:
@@ -23,7 +24,8 @@ https://www.youtube.com/watch?v=h4Sl21AKiDg&ab_channel=TechWorldwithNana
 </p>
 
 Investigamos sobre la plataforma Grafana, su alcance y utilización:
-https://grafana.com/grafana/
+https://grafana.com/grafana/  
+
 
 Tuvimos la oportunidad que uno de los integrantes cursó la materia "Internet de las Cosas" y ya había utilizado este software con anterioridad, lo que nos hizo más fácil entenderlo.
 
@@ -55,7 +57,41 @@ Realizamos el esquema gráfico del proyecto. Investigando el componente de Prome
 </p>
 
 #### Identificación detallada de las partes
-Al ser un proyecto de software, los únicos componentes de hardware serán las computadoras que correrán las máquinas virtuales y el servidor de prometheus y grafana.
+Al ser un proyecto de software, los únicos componentes de hardware serán las computadoras que correrán las máquinas virtuales y el servidor de prometheus y grafana. El resto de las partes del proyecto serán distintos software, como contenedores de docker o máquinas virtuales.
+
+#### Tareas iniciales
+Las tareas iniciales definidas fueron:
+* Simular varias RPI con VirtualBox.
+* Crear un contenedor de docker en el servidor Linux.
+* Instalar Prometheus y grafana dentro del contenedor.
+
+## 28/9/2020
+Entrega del Plan de Proyecto mediante la plataforma Ideas.
+
+## 05/10/2020
+#### Comienzo de las tareas iniciales
+* Simular varias RPI con VirtualBox:
+Con la imagen de Raspbian, levantamos dos instancias en VirtualBox. 
+Como se sabe, estamos trabajando a distancia, por lo que una manera de que ambos integrantes tengamos acceso a las RPI, es mediante el protocolo SSH. Por eso procedimos a abrir los puertos de cada una de las máquinas virtuales donde están corriendo las RPI, así como tambien en el router para poder acceder desde afuera.
+
+###### Pruebas desde Chascomús
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/SSH%20RPI_1.png" width="500">
+</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/SSH%20RPI_2.png" width="500">
+</p>
+
+###### Máquinas virtuales en La Plata
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/PruebasSSH.png">
+</p>
+
+* Crear un contenedor 
+
+
+
 
 
 
