@@ -10,7 +10,7 @@ El profesor a cargo del proyecto es Gastón Maron
 ### Investigación
 Comenzamos a investigar sobre las herramientas que vamos a tener que utilizar, qué software y qué hardware necesitaremos. 
 <p align="center">
-<img src="./Imágenes/prometheuslogo.png" width="500" margin-left="auto">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/prometheuslogo.png" width="500" margin-left="auto">
 </p>
 Primero buscamos que es prometheus y para que sirve, leyendo la página oficial:
 https://prometheus.io/docs/introduction/overview/
@@ -19,7 +19,7 @@ Entendiendo las ideas básicas del software, buscamos un video explicativo para 
 https://www.youtube.com/watch?v=h4Sl21AKiDg&ab_channel=TechWorldwithNana 
 
 <p align="center">
-<img src="./Imágenes/grafanalogo2.png" width="500">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/grafanalogo2.png" width="500">
 </p>
 
 Investigamos sobre la plataforma Grafana, su alcance y utilización:
@@ -51,7 +51,7 @@ Establecimos los objetivos principales y secundarios del proyecto. Detallando la
 Realizamos el esquema gráfico del proyecto. Investigando el componente de Prometheus "Node_Exporter", decidimos que las RPI exporten sus métricas para no tener corriendo Prometheus y Grafana dentro de las RPI, a fin de que no afectar su performance. 
 
 <p align="center">
-<img src="./Imágenes/esquema.png" width="500">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/esquema.png" width="500">
 </p>
 
 #### Identificación detallada de las partes
