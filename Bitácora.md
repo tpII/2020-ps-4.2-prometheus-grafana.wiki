@@ -75,10 +75,16 @@ Con la imagen de Raspbian, levantamos dos instancias en VirtualBox.
 Como se sabe, estamos trabajando a distancia, por lo que una manera de que ambos integrantes tengamos acceso a las RPI, es mediante el protocolo SSH. Por eso procedimos a abrir los puertos de cada una de las máquinas virtuales donde están corriendo las RPI, así como tambien en el router para poder acceder desde afuera.
 
 ###### Pruebas desde Chascomús
+<div align="center">
+<em>Conexión por SSH a la máquina virtual 1</em>
+</div>
 <p align="center">
 <img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/SSH%20RPI_1.png" width="500">
 </p>
 
+<div align="center">
+<em>Conexión por SSH a la máquina virtual 2</em>
+</div>
 <p align="center">
 <img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/SSH%20RPI_2.png" width="500">
 </p>
@@ -88,46 +94,55 @@ Como se sabe, estamos trabajando a distancia, por lo que una manera de que ambos
 <img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/PruebasSSH.png">
 </p>
 
-* Crear un contenedor 
+## 08/10/2020
+#### Comienzo de las tareas iniciales (continuación)
+* Crear contenedor de Docker e instalar Prometheus y Grafana.
+Como habiamos comentado, la idea era utilizar Docker-Compose para que la configuración de los contenedores y servicios sea más simple. Instalamos el software:
 
+<div align="center">
+<em>Versión de docker-compose instalada</em>
+</div>
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/docker-compose.jpeg" width="500">
+</p>
 
+De esta manera, procedimos a configurar el archivo .yml para directamente levantar los servicios de Grafana y Prometheus dentro del contenedor. Como primer prueba, utilizamos un .yml que también instala otras herramientas que no nos interesan (InfluxDB, Telegraf, MySQL), la idea es comprobar que Grafana y Prometheus funcionen correctamente para luego instalar solo estas dos. Utilizamos el siguiente comando:
+<div align="center">
 
+`docker-compose up -d`
 
+</div>
+Donde cada servicio queda corriendo en los puertos 3000 (Grafana) y 9090 (Prometheus):
 
+<div align="center">
+<em>Contenedores de docker funcionando</em>
+</div>
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/servicios%20docker.jpeg" width="800">
+</p>
 
+Ya quedaron todas las herramientas instaladas funcionando, listas para comenzar con su correspondiente configuración. El siguiente paso era probar los servicios en su puerto correspondiente:
 
+<div align="center">
+<em>Servicio de Grafana en el puerto 3000</em>
+</div>
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/grafana.jpeg" width="800">
+</p>
 
+<div align="center">
+<em>Servicio de Prometheus en el puerto 9090</em>
+</div>
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/prometheus.jpeg" width="800">
+</p>
 
+A modo de prueba, levantamos un dashboard en Grafana que utilice como datos de entrada a Prometheus, así determinamos que las herramientas funcionan correctamente:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<div align="center">
+<em>Dashboard de Grafana con Prometheus</em>
+</div>
+<p align="center">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/dashboard%20grafana.jpeg" width="800">
+</p>
 
