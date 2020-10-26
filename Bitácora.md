@@ -10,7 +10,7 @@ El profesor a cargo del proyecto es Gastón Maron
 ### Investigación
 Comenzamos a investigar sobre las herramientas que vamos a tener que utilizar, qué software y qué hardware necesitaremos. 
 <p align="center">
-<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/prometheuslogo.png" width="500" margin-left="auto">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/imagenes%20esquema/prometheus.png" width="500" margin-left="auto">
 </p>
 Primero buscamos que es prometheus y para que sirve, leyendo la página oficial:  
 
@@ -20,7 +20,7 @@ Entendiendo las ideas básicas del software, buscamos un video explicativo para 
 https://www.youtube.com/watch?v=h4Sl21AKiDg&ab_channel=TechWorldwithNana 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/grafanalogo2.png" width="500">
+<img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/imagenes%20esquema/grafana.png" width="500">
 </p>
 
 Investigamos sobre la plataforma Grafana, su alcance y utilización:
@@ -146,3 +146,16 @@ A modo de prueba, levantamos un dashboard en Grafana que utilice como datos de e
 <img src="https://raw.githubusercontent.com/tpII/2020-ps-4.2-prometheus-grafana/master/Im%C3%A1genes/capturas%20herramientas/dashboard%20grafana.jpeg" width="800">
 </p>
 
+
+## 19/10/2020
+#### Comienzo de desarrollo del informe de avance
+*Se trabajó en Google Drive para desarrollar el informe de manera conjunta.*
+Se redactó una idea general de cada inciso. No se agragaron imágenes ni capturas. 
+
+## 23/10/2020 y 24/10/2020
+#### Desarrollo y acomodo del informe de avance
+* Se acomodaron y agregaron detalles a las secciones del informe
+* Se agregaron capturas de pantalla de las tareas realizadas
+* Se grabó el video de el recorrido del proyecto hasta el momento.
+
+El informe está listo para ser entregado. 
