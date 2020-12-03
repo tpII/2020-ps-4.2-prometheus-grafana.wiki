@@ -150,7 +150,7 @@ A modo de prueba, levantamos un dashboard en Grafana que utilice como datos de e
 ## 19/10/2020
 #### Comienzo de desarrollo del informe de avance
 *Se trabajó en Google Drive para desarrollar el informe de manera conjunta.*
-Se redactó una idea general de cada inciso. No se agragaron imágenes ni capturas. 
+Se redactó una idea general de cada inciso. No se agregaron imágenes ni capturas. 
 
 ## 23/10/2020 y 24/10/2020
 #### Desarrollo y acomodo del informe de avance
@@ -159,3 +159,55 @@ Se redactó una idea general de cada inciso. No se agragaron imágenes ni captur
 * Se grabó el video de el recorrido del proyecto hasta el momento.
 
 El informe está listo para ser entregado. 
+
+
+## 09/11/2020
+#### Reinstalación de servicios en Docker
+Como habiamos mencionado en la sección de tareas iniciales (08/10/2020), el archivo .yml utilizado en un principio para levantar los servicios, incluía algunas herramientas que no nos interesan. De esta manera, comenzamos con la reinstalación de los servicios en Docker solo con las dos herramientas que son de nuestro interés:
+* **Grafana:** No necesitaba mayores cambios que la configuración utilizada en un principio.  
+* **Prometheus:** La configuración principal es la misma. La complejidad se presenta al momento de tener que vincular el sistema de Node-Exporter para levantar las métricas de las RPi.  
+ 
+Guardamos la configuración básica del .yml con ambos servicios, y prodecemos a investigar la conexión con el Node-Exporter.
+
+## 13/11/2020
+#### Reinstalación de servicios en Docker (continuación)
+El objetivo es que los servicios de Grafana y Prometheus corran en un servidor aparte, no dentro de las RPi, a fin de no condicionar su rendimiento. Esto lleva a una configuración extra para el servicio de Prometheus, ya que este es el encargado de levantar las métricas enviadas por Node-Exporter. A continuación, vemos el *docker-compose.yml* utilizado:
+~~~
+prometheus:
+    image: prom/prometheus:latest
+    container_name: monitoring_prometheus
+    restart: unless-stopped
+    volumes:
+      - ./data/prometheus/config:/etc/prometheus/
+      - ./data/prometheus/data:/prometheus
+    command:
+      - '-config.file=/etc/prometheus/prometheus.yml'
+      - '-storage.local.path=/prometheus'
+    expose:
+      - 9090
+    ports:
+      - 9090:9090
+  
+grafana:
+    image: grafana/grafana:latest
+    container_name: monitoring_grafana
+    restart: unless-stopped
+    links:
+      - prometheus:prometheus
+    volumes:
+      - ./data/grafana:/var/lib/grafana
+    ports:
+      - 3000:3000
+~~~  
+
+Donde el cambio se presenta en la sección "command" de la imagen de Prometheus. Se levanta el archivo de configuración *prometheus.yml*, donde se especifica la IP de las RPi a monitorear (donde se encuentra corriendo el Node-Exporter):  
+~~~
+[...]
+
+scrape_configs:
+  - job_name: 'prometheus'
+    scrape_interval: 120s
+    static_configs:
+         - targets: ['192.168.0.6:9100']     # [IP:Port] para levantar las métricas del Node-Exporter.
+~~~
+
