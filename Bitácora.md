@@ -171,7 +171,7 @@ Guardamos la configuración básica del .yml con ambos servicios, y prodecemos a
 
 ## 13/11/2020
 #### Reinstalación de servicios en Docker (continuación)
-El objetivo es que los servicios de Grafana y Prometheus corran en un servidor aparte, no dentro de las RPi, a fin de no condicionar su rendimiento. Esto lleva a una configuración extra para el servicio de Prometheus, ya que este es el encargado de levantar las métricas enviadas por Node-Exporter. A continuación, vemos el *docker-compose.yml* utilizado:
+El objetivo es que los servicios de Grafana y Prometheus corran en un servidor aparte, no dentro de las RPi, a fin de no condicionar su rendimiento. Esto lleva a una configuración extra para el servicio de Prometheus, ya que este es el encargado de levantar las métricas enviadas por Node-Exporter. A continuación, vemos el *docker-compose.yml* utilizado: 
 ~~~
 prometheus:
     image: prom/prometheus:latest
